@@ -1,6 +1,8 @@
 package org.cross.cite.ui.model
 
 import androidx.compose.runtime.Immutable
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toPersistentList
 import org.cross.cite.domain.DoiRecord
 import org.cross.cite.domain.RelatedIdentifier
 import org.cross.cite.domain.RelatedIdentifierKind
@@ -26,15 +28,15 @@ data class DoiDetailUi(
     val title: String,
     val type: ResourceType,
     val typeLabel: String,
-    val creators: List<String>,
+    val creators: ImmutableList<String>,
     val publisher: String?,
     val year: String?,
     val version: String?,
     val license: String?,
     val description: String?,
-    val subjects: List<String>,
+    val subjects: ImmutableList<String>,
     val url: String?,
-    val related: List<RelatedUi>,
+    val related: ImmutableList<RelatedUi>,
     val citations: String,
     val views: String,
     val downloads: String,
@@ -66,15 +68,15 @@ fun DoiRecord.toDetailUi(): DoiDetailUi = DoiDetailUi(
     title = title,
     type = resourceType,
     typeLabel = resourceTypeLabel ?: resourceType.name,
-    creators = creators,
+    creators = creators.toPersistentList(),
     publisher = publisher,
     year = publicationYear?.toString(),
     version = version,
     license = license,
     description = description,
-    subjects = subjects,
+    subjects = subjects.toPersistentList(),
     url = url,
-    related = related.map { it.toUi() },
+    related = related.map { it.toUi() }.toPersistentList(),
     citations = citationCount.toString(),
     views = viewCount.toString(),
     downloads = downloadCount.toString(),

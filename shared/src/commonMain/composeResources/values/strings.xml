@@ -26,4 +26,8 @@
     <string name="metric_downloads">Загрузки</string>
     <string name="related_empty">Связей нет</string>
     <string name="related_open">Открыть запись</string>
+    <string name="network_loading">Загружаем записи…</string>
+    <string name="network_error">Не удалось загрузить данные. Проверьте соединение и повторите попытку.</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_load_more">Загрузить ещё</string>
 </resources>

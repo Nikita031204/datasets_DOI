@@ -26,4 +26,8 @@
     <string name="metric_downloads">Downloads</string>
     <string name="related_empty">No relations</string>
     <string name="related_open">Open record</string>
+    <string name="network_loading">Loading records…</string>
+    <string name="network_error">Could not load data. Check your connection and try again.</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_load_more">Load more</string>
 </resources>
