@@ -1,5 +1,8 @@
 package org.cross.cite.data.mapper
 
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import org.cross.cite.data.dto.DoiAttributesDto
 import org.cross.cite.data.dto.JsonApiListDto
 import org.cross.cite.data.dto.JsonApiResourceDto
@@ -18,7 +21,11 @@ fun JsonApiResourceDto<DoiAttributesDto>.toDomain(): DoiRecord = with(attributes
             ?: titles.firstOrNull()?.title
             ?: doi,
         creators = creators.map { it.name },
-        publisher = publisher,
+        publisher = when (val value = publisher) {
+            is JsonPrimitive -> value.contentOrNull
+            is JsonObject -> (value["name"] as? JsonPrimitive)?.contentOrNull
+            else -> null
+        },
         publicationYear = publicationYear,
         resourceType = resourceTypeOf(types?.resourceTypeGeneral),
         resourceTypeLabel = types?.resourceType?.takeIf { it.isNotBlank() } ?: types?.resourceTypeGeneral,
