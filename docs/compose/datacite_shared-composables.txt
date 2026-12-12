@@ -1,0 +1,79 @@
+restartable skippable scheme("[0, [0]]") fun org.cross.cite.ui.locale.ProvideAppLocale(
+  stable language: AppLanguage
+  stable content: Function2<Composer, Int, Unit>
+)
+restartable skippable fun org.cross.cite.App()
+restartable skippable scheme("[androidx.compose.ui.UiComposable, [androidx.compose.ui.UiComposable], [androidx.compose.ui.UiComposable]]") fun org.cross.cite.ui.components.AppScaffold(
+  stable modifier: Modifier? = @static <expression>
+  stable onBack: Function0<Unit>? = @static null
+  stable actions: @[ExtensionFunctionType] Function3<RowScope, Composer, Int, Unit>? = @static <expression>
+  stable content: Function3<Modifier, Composer, Int, Unit>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.components.ResourceTypeChip(
+  stable type: ResourceType
+  stable label: String
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable, [androidx.compose.ui.UiComposable]]") fun org.cross.cite.ui.components.Section(
+  stable title: String
+  stable modifier: Modifier? = @static <expression>
+  stable content: Function2<Composer, Int, Unit>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.navigation.AppNavDisplay(
+  backStack: List<Screen>
+  stable onBack: Function0<Unit>
+  listViewModelFactory: DoiListViewModelFactory
+  detailViewModelFactory: DoiDetailViewModelFactory
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.DoiDetailScreen(
+  stable state: DoiDetailState
+  stable onIntent: Function1<DoiDetailIntent, Unit>
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.LoadingContent(
+  stable modifier: Modifier
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.NotFoundContent(
+  stable doi: String
+  stable modifier: Modifier
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.RecordContent(
+  stable record: DoiDetailUi
+  stable onRelatedClick: Function1<String, Unit>
+  stable modifier: Modifier
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.FactsBlock(
+  stable record: DoiDetailUi
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.Fact(
+  stable label: String
+  stable value: String
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.Metric(
+  stable label: String
+  stable value: String
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.RelatedList(
+  stable related: List<RelatedUi>
+  stable onClick: Function1<String, Unit>
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.RelatedRow(
+  stable item: RelatedUi
+  stable onClick: Function0<Unit>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.list.DoiCard(
+  stable item: DoiCardUi
+  stable onClick: Function0<Unit>
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.list.DoiListScreen(
+  stable state: DoiListState
+  stable onIntent: Function1<DoiListIntent, Unit>
+  stable modifier: Modifier? = @static <expression>
+)
+restartable skippable scheme("[0, [0]]") fun org.cross.cite.ui.theme.AppTheme(
+  stable darkTheme: Boolean
+  stable content: Function2<Composer, Int, Unit>
+)

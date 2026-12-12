@@ -16,6 +16,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import org.cross.cite.detail.DoiDetailIntent
 import org.cross.cite.detail.DoiDetailState
 import org.cross.cite.resources.Res
+import org.cross.cite.resources.action_retry
+import org.cross.cite.resources.network_error
 import org.cross.cite.resources.detail_loading
 import org.cross.cite.resources.detail_not_found_body
 import org.cross.cite.resources.detail_not_found_title
@@ -52,6 +55,14 @@ fun DoiDetailScreen(
 ) {
     when (state) {
         DoiDetailState.Loading -> LoadingContent(modifier)
+        DoiDetailState.Error -> Box(modifier, contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(Res.string.network_error))
+                TextButton(onClick = { onIntent(DoiDetailIntent.RetryClicked) }) {
+                    Text(stringResource(Res.string.action_retry))
+                }
+            }
+        }
         is DoiDetailState.NotFound -> NotFoundContent(doi = state.doi, modifier = modifier)
         is DoiDetailState.Content -> RecordContent(
             record = state.record,
