@@ -58,6 +58,7 @@ class DoiListViewModel(
                     searchQuery = query,
                     phase = DoiListPhase.Content,
                     hasMore = page.hasMore,
+                    fromCache = page.fromCache,
                 )
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -86,6 +87,7 @@ class DoiListViewModel(
                     items = cards,
                     total = page.total,
                     hasMore = page.hasMore,
+                    fromCache = previous.fromCache || page.fromCache,
                     pagePhase = DoiPagePhase.Idle,
                 ) }
             } catch (cancelled: CancellationException) {

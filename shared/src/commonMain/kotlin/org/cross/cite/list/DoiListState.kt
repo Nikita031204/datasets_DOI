@@ -16,4 +16,5 @@ data class DoiListState(
     val phase: DoiListPhase = DoiListPhase.Loading,
     val pagePhase: DoiPagePhase = DoiPagePhase.Idle,
     val hasMore: Boolean = false,
+    val fromCache: Boolean = false,
 )

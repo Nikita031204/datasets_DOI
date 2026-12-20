@@ -5,4 +5,5 @@ data class DoiPage(
     val total: Int,
     val page: Int,
     val hasMore: Boolean,
+    val fromCache: Boolean = false,
 )
