@@ -2,7 +2,7 @@ restartable skippable scheme("[0, [0]]") fun org.cross.cite.ui.locale.ProvideApp
   stable language: AppLanguage
   stable content: Function2<Composer, Int, Unit>
 )
-restartable skippable fun org.cross.cite.App()
+restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.App()
 restartable skippable scheme("[androidx.compose.ui.UiComposable, [androidx.compose.ui.UiComposable], [androidx.compose.ui.UiComposable]]") fun org.cross.cite.ui.components.AppScaffold(
   stable modifier: Modifier? = @static <expression>
   stable onBack: Function0<Unit>? = @static null
@@ -19,11 +19,20 @@ restartable skippable scheme("[androidx.compose.ui.UiComposable, [androidx.compo
   stable modifier: Modifier? = @static <expression>
   stable content: Function2<Composer, Int, Unit>
 )
+scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.navigation.AppNavDisplay.catalog(
+  stable modifier: Modifier
+)
+scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.navigation.AppNavDisplay.content(
+  stable modifier: Modifier
+  stable wide: Boolean
+)
 restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.navigation.AppNavDisplay(
   backStack: List<Screen>
   stable onBack: Function0<Unit>
   listViewModelFactory: DoiListViewModelFactory
   detailViewModelFactory: DoiDetailViewModelFactory
+  favorites: FavoritesViewModel
+  stable open: Function1<Screen, Unit>
   stable modifier: Modifier? = @static <expression>
 )
 restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross.cite.ui.screens.detail.DoiDetailScreen(
@@ -72,6 +81,7 @@ restartable skippable scheme("[androidx.compose.ui.UiComposable]") fun org.cross
   stable state: DoiListState
   stable onIntent: Function1<DoiListIntent, Unit>
   stable modifier: Modifier? = @static <expression>
+  stable scrollState: LazyListState? = @dynamic <expression>
 )
 restartable skippable scheme("[0, [0]]") fun org.cross.cite.ui.theme.AppTheme(
   stable darkTheme: Boolean
