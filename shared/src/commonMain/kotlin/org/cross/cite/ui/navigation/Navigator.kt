@@ -1,23 +1,30 @@
 package org.cross.cite.ui.navigation
 
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import org.cross.cite.Screen
+import org.cross.cite.platform.BrowserAddress
 
 class Navigator {
-    private val _backStack = MutableStateFlow<List<Screen>>(listOf(Screen.List))
-    val backStack: StateFlow<List<Screen>> = _backStack.asStateFlow()
-
+    private val address = BrowserAddress()
+    private val first = address.initial() ?: Screen.List
+    private val _backStack = MutableStateFlow(if (first == Screen.List) listOf(Screen.List) else listOf(Screen.List, first))
+    val backStack = _backStack.asStateFlow()
+    private val stop = address.observe { screen ->
+        val current = _backStack.value
+        val index = current.indexOfLast { it == screen }
+        _backStack.value = if (index >= 0) current.take(index + 1) else listOf(Screen.List, screen)
+    }
     fun open(screen: Screen) {
-        _backStack.update { stack ->
-            val existing = stack.indexOf(screen)
-            if (existing >= 0) stack.take(existing + 1) else stack + screen
+        if (_backStack.value.last() == screen) return
+        _backStack.value = _backStack.value + screen
+        address.show(screen)
+    }
+    fun back() {
+        if (_backStack.value.size > 1) {
+            _backStack.value = _backStack.value.dropLast(1)
+            address.back(_backStack.value.last())
         }
     }
-
-    fun back() {
-        _backStack.update { stack -> if (stack.size > 1) stack.dropLast(1) else stack }
-    }
+    fun close() = stop()
 }
