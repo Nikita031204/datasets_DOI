@@ -30,4 +30,11 @@
     <string name="network_error">Could not load data. Check your connection and try again.</string>
     <string name="action_retry">Retry</string>
     <string name="action_load_more">Load more</string>
+    <string name="favorites">Favorites</string>
+    <string name="saved_data">Showing saved data</string>
+    <string name="select_record">Select a record from the list</string>
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="favorite_empty">No favorite records yet</string>
+    <string name="storage_error">Could not save data</string>
 </resources>

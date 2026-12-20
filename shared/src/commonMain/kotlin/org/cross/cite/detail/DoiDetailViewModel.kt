@@ -24,6 +24,9 @@ class DoiDetailViewModel(
     private val _state = MutableStateFlow<DoiDetailState>(DoiDetailState.Loading)
     val state: StateFlow<DoiDetailState> = _state.asStateFlow()
     private var request: Job? = null
+    private var loadedRecord: org.cross.cite.domain.DoiRecord? = null
+
+    fun toggleFavorite(favorites: org.cross.cite.favorites.FavoritesViewModel) { loadedRecord?.let(favorites::toggle) }
 
     init { load() }
 
@@ -33,6 +36,7 @@ class DoiDetailViewModel(
         request = viewModelScope.launch {
             try {
                 val record = repository.getDoi(doi)
+                loadedRecord = record
                 _state.value = withContext(Dispatchers.Default) {
                     record?.let { DoiDetailState.Content(it.toDetailUi()) }
                         ?: DoiDetailState.NotFound(doi)

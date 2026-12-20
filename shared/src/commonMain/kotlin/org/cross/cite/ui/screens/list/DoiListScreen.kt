@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
@@ -21,6 +23,7 @@ import org.cross.cite.list.DoiListIntent
 import org.cross.cite.list.DoiListPhase
 import org.cross.cite.list.DoiPagePhase
 import org.cross.cite.list.DoiListState
+import org.cross.cite.resources.saved_data
 import org.cross.cite.resources.Res
 import org.cross.cite.resources.action_load_more
 import org.cross.cite.resources.action_retry
@@ -37,8 +40,10 @@ fun DoiListScreen(
     state: DoiListState,
     onIntent: (DoiListIntent) -> Unit,
     modifier: Modifier = Modifier,
+    scrollState: LazyListState = rememberLazyListState(),
 ) {
     LazyColumn(
+        state = scrollState,
         modifier = modifier,
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -68,6 +73,7 @@ fun DoiListScreen(
                 }
             }
             DoiListPhase.Content -> {
+                if (state.fromCache) item(key = "cached") { Text(stringResource(Res.string.saved_data)) }
                 if (state.items.isEmpty()) {
                     item(key = "empty") {
                         Box(Modifier.fillMaxWidth().padding(top = 32.dp), contentAlignment = Alignment.Center) {
